@@ -1,0 +1,25 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: pixel-todo-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: pixel-todo-api
+          uri: lb://pixel-todo-service
+          predicates:
+            - Path=/api/**
+    nacos:
+      discovery:
+        server-addr: 192.168.153.128:8848
+        username: nacos
+        password: nacos
+    loadbalancer:
+      nacos:
+        enabled: true

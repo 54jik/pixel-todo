@@ -1,0 +1,23 @@
+# 忽略所有
+/*
+# 但保留这些
+!/.gitignore
+!/pixel-todo-web/
+!/pixel-todo-backend/
+!/CLAUDE.md
+
+# 构建产物
+pixel-todo-web/dist/
+pixel-todo-web/node_modules/
+pixel-todo-backend/target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# 日志
+*.log
+
+# 临时文件
+.superpowers/

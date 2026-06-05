@@ -1,0 +1,18 @@
+FROM openjdk:8-jre-slim
+
+WORKDIR /app
+
+# CACHE_BUST: 部署时传入时间戳，确保此层及之后的层不被缓存
+ARG CACHE_BUST=0
+RUN echo "CACHE_BUST=${CACHE_BUST}"
+
+COPY pixel-todo-backend-1.0.0.jar app.jar
+
+RUN groupadd -r appgroup && useradd -r -g appgroup appuser
+RUN mkdir -p /app/logs && chown -R appuser:appgroup /app/logs
+RUN chown -R appuser:appgroup /app
+USER appuser
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "app.jar"]

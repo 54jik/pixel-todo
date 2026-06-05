@@ -1,0 +1,38 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: pixel-todo-service
+  profiles:
+    active: dev
+  cloud:
+    nacos:
+      config:
+        server-addr: 192.168.153.128:8848
+        file-extension: yml
+        group: DEFAULT_GROUP
+        namespace: public
+        username: nacos
+        password: nacos
+        # 配置刷新
+        refresh-enabled: true
+      discovery:
+        server-addr: 192.168.153.128:8848
+        enabled: true
+        register-enabled: true
+        namespace: public
+        group: DEFAULT_GROUP
+        username: nacos
+        password: nacos
+
+logging:
+  level:
+    com.pixel.todo: debug
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      db-type: oracle
